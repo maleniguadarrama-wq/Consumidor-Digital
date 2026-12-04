@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tupperware | Tienda en línea</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+
+        <div class="logo">Tupperware</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#promociones">Promociones</a>
+            <a href="#chatbot">ChatPoint</a>
+        </nav>
+
+        <!-- CARRITO -->
+        <div class="cart-container">
+
+            <button class="cart-link" onclick="toggleCarrito()">
+                🛒 Carrito (<span id="contador-carrito">0</span>)
+            </button>
+
+            <div id="carrito-desplegable" class="carrito-desplegable">
+
+                <h3>🛒 Mi carrito</h3>
+
+                <div id="lista-carrito">
+                    <p class="carrito-vacio">
+                        Tu carrito está vacío.
+                    </p>
+                </div>
+
+                <div class="carrito-total">
+
+                    <p>
+                        Productos:
+                        <strong id="total-productos">0</strong>
+                    </p>
+
+                    <h3>
+                        Total: $<span id="total-precio">0.00</span> MXN
+                    </h3>
+
+                    <button onclick="vaciarCarrito()" class="btn-secundario">
+                        Vaciar carrito
+                    </button>
+
+                    <button onclick="finalizarCompra()">
+                        Consultar pedido por WhatsApp
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- PORTADA -->
+    <section class="hero" id="inicio">
+
+        <div class="hero-text">
+
+            <h1>Organiza tu vida con Tupperware</h1>
+
+            <p>
+                Encuentra productos prácticos para conservar,
+                organizar y disfrutar tus alimentos todos los días.
+            </p>
+
+            <a href="#productos" class="btn">Ver productos</a>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="imagenes/Portada.jpeg" alt="Productos Tupperware">
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTOS -->
+    <section class="productos" id="productos">
+
+        <h2>Nuestros productos</h2>
+
+        <p class="subtitulo">
+            Elige tus productos favoritos y agrégalos al carrito.
+        </p>
+
+        <div class="productos-container">
+
+            <div class="producto">
+
+                <img src="imagenes/Recipientes.jpeg" alt="Recipientes">
+
+                <h3>Recipientes</h3>
+
+                <p>Ideales para conservar tus alimentos frescos.</p>
+
+                <h4>$299.00 MXN</h4>
+
+                <button onclick="agregarAlCarrito('Recipientes')">
+                    Agregar al carrito 🛒
+                </button>
+
+            </div>
+
+
+            <div class="producto">
+
+                <img src="imagenes/Botellas.jpeg" alt="Botellas">
+
+                <h3>Botellas</h3>
+
+                <p>Prácticas para llevar tus bebidas favoritas.</p>
+
+                <h4>$199.00 MXN</h4>
+
+                <button onclick="agregarAlCarrito('Botellas')">
+                    Agregar al carrito 🛒
+                </button>
+
+            </div>
+
+
+            <div class="producto">
+
+                <img src="imagenes/Termos.jpeg" alt="Termos">
+
+                <h3>Termos</h3>
+
+                <p>Perfectos para transportar tus bebidas.</p>
+
+                <h4>$349.00 MXN</h4>
+
+                <button onclick="agregarAlCarrito('Termos')">
+                    Agregar al carrito 🛒
+                </button>
+
+            </div>
+
+
+            <div class="producto">
+
+                <img src="imagenes/Organizadores.jpeg" alt="Organizadores">
+
+                <h3>Organizadores</h3>
+
+                <p>Mantén tus espacios ordenados fácilmente.</p>
+
+                <h4>$249.00 MXN</h4>
+
+                <button onclick="agregarAlCarrito('Organizadores')">
+                    Agregar al carrito 🛒
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    
+<!-- PROMOCIONES -->
+<section class="promociones" id="promociones">
+
+    <h2>🎉 ¡Promociones especiales!</h2>
+
+    <p class="subtitulo">
+        Aprovecha nuestras ofertas y disfruta más de Tupperware.
+    </p>
+
+    <div class="promociones-container">
+
+        <div class="promocion">
+            <span class="descuento">10% OFF</span>
+            <h3>Hidratación al mejor precio 💧</h3>
+            <p>
+                Compra 2 botellas Tupperware y recibe un
+                10% de descuento en tu compra.
+            </p>
+            <p><strong>Precio normal: $398 MXN</strong></p>
+            <h3>Precio promocional: $358.20 MXN</h3>
+            <button onclick="agregarPromocion('Botellas')">
+                Aprovechar promoción
+            </button>
+        </div>
+
+        <div class="promocion">
+            <span class="descuento">15% OFF</span>
+            <h3>Conserva tus alimentos 🥗</h3>
+            <p>
+                Lleva 2 recipientes y obtén un 15% de descuento.
+                Ideal para organizar tus comidas.
+            </p>
+            <p><strong>Precio normal: $598 MXN</strong></p>
+            <h3>Precio promocional: $508.30 MXN</h3>
+            <button onclick="agregarPromocion('Recipientes')">
+                Aprovechar promoción
+            </button>
+        </div>
+
+        <div class="promocion">
+            <span class="descuento">PAQUETE</span>
+            <h3>Combo para tu día a día ✨</h3>
+            <p>
+                Combina un termo y un organizador
+                para mantener todo en orden.
+            </p>
+            <p><strong>Precio normal: $598 MXN</strong></p>
+            <h3>Precio especial: $499 MXN</h3>
+            <button onclick="agregarPromocion('Combo')">
+                Aprovechar promoción
+            </button>
+        </div>
+
+    </div>
+
+    <p class="nota-promociones">
+        *Promociones demostrativas para esta tienda en línea.
+    </p>
+
+</section>
+
+
+
+    <!-- CHATBoT -->
+    <section class="chat-section" id="chatbot">
+
+        <h2>ChatBot 💬</h2>
+
+        <p>
+            ¿Tienes dudas? Nuestro asistente virtual está aquí para ayudarte.
+        </p>
+
+        <div class="chat-box">
+
+            <div class="chat-header">
+                💬 ChatBot - Atención Tupperware
+            </div>
+
+            <div id="chat-mensajes" class="chat-mensajes">
+
+                <div class="mensaje bot">
+                    ¡Hola! Soy ChatBot. 😊
+                    Puedo ayudarte con información sobre productos,
+                    precios, pedidos y promociones.
+                </div>
+
+            </div>
+
+            <div class="chat-input">
+
+                <input
+                    type="text"
+                    id="mensaje-usuario"
+                    placeholder="Escribe tu pregunta..."
+                    onkeydown="detectarEnter(event)"
+                >
+
+                <button onclick="enviarMensaje()">
+                    Enviar
+                </button>
+
+            </div>
+
+            <div class="asesor">
+
+                <p>¿Necesitas atención personalizada?</p>
+
+                <button onclick="contactarAsesor()">
+                    Hablar con un asesor por WhatsApp
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer id="contacto">
+
+        <h3>Tupperware</h3>
+
+        <p>Soluciones prácticas para tu hogar.</p>
+
+        <p>Gracias por visitar nuestra tienda.</p>
+
+        <p>© 2026 Tupperware. Sitio web demostrativo.</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
